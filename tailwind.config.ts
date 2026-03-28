@@ -11,6 +11,12 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        sandy: {
+          400: "#d4b483",
+          500: "#c8a46e",
+          600: "#b8904f",
+          700: "#9e7a3d",
+        },
       },
     },
   },

@@ -301,7 +301,7 @@ export function TenantSettingsForm({ tenant, viewers: initialViewers }: TenantSe
           <p className="text-sm text-red-400 bg-red-900/20 border border-red-800 rounded-theme px-4 py-3">{saveError}</p>
         )}
         {saveSuccess && (
-          <p className="text-sm text-green-400 bg-green-900/20 border border-green-800 rounded-theme px-4 py-3">Settings saved.</p>
+          <p className="text-sm text-zinc-300 bg-zinc-800/60 border border-zinc-700 rounded-theme px-4 py-3">Settings saved.</p>
         )}
         <button
           type="submit"

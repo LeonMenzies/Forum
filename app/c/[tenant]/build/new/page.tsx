@@ -61,7 +61,7 @@ export default async function NewBuildPage({ params }: PageProps) {
             required
             maxLength={120}
             autoFocus
-            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[--color-secondary] focus:ring-1 focus:ring-[--color-secondary]/40 transition-colors"
             placeholder="e.g. 1987 Bianchi Trofeo Restoration"
           />
         </div>
@@ -77,7 +77,7 @@ export default async function NewBuildPage({ params }: PageProps) {
             name="description"
             rows={3}
             maxLength={500}
-            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 resize-none"
+            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[--color-secondary] focus:ring-1 focus:ring-[--color-secondary]/40 transition-colors resize-none"
             placeholder="A short summary of what you're building..."
           />
         </div>
@@ -92,7 +92,7 @@ export default async function NewBuildPage({ params }: PageProps) {
             name="category"
             required
             defaultValue=""
-            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+            className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-[--color-secondary] focus:ring-1 focus:ring-[--color-secondary]/40 transition-colors"
           >
             <option value="" disabled>
               Select a category
@@ -112,14 +112,15 @@ export default async function NewBuildPage({ params }: PageProps) {
             {VISIBILITY_OPTIONS.map((opt) => (
               <label
                 key={opt.value}
-                className="flex items-start gap-3 p-3 rounded-lg border border-zinc-700 cursor-pointer hover:border-zinc-600 transition-colors has-[:checked]:border-zinc-500 has-[:checked]:bg-zinc-900/50"
+                className="flex items-start gap-3 p-3 rounded-lg border border-zinc-700 cursor-pointer hover:border-zinc-600 transition-colors has-[:checked]:border-[--color-secondary] has-[:checked]:bg-zinc-900/50"
               >
                 <input
                   type="radio"
                   name="visibility"
                   value={opt.value}
                   defaultChecked={opt.value === 'public'}
-                  className="mt-0.5 accent-green-600"
+                  style={{ accentColor: 'var(--color-secondary)' }}
+                  className="mt-0.5"
                 />
                 <div>
                   <p className="text-sm font-medium text-zinc-100">{opt.label}</p>
@@ -134,7 +135,7 @@ export default async function NewBuildPage({ params }: PageProps) {
         <div className="flex items-center gap-3 pt-2">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-lg text-white text-sm font-medium transition-colors hover:opacity-90"
+            className="px-6 py-2.5 rounded-lg text-white text-sm font-semibold transition-colors hover:opacity-90 shadow-md"
             style={{ backgroundColor: 'var(--color-primary)' }}
           >
             Create build

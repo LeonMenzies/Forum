@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #16a34a;
-  --color-secondary: #15803d;
+  --color-primary: #2c2c2c;
+  --color-secondary: #c8a46e;
   --radius: 8px;
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
