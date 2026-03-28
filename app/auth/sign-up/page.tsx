@@ -71,7 +71,7 @@ export default function SignUpPage({ searchParams }: PageProps) {
               required
               maxLength={50}
               autoComplete="name"
-              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-sandy-500 focus:ring-1 focus:ring-sandy-500/50 transition-colors"
               placeholder="Alex Vance"
             />
           </div>
@@ -86,7 +86,7 @@ export default function SignUpPage({ searchParams }: PageProps) {
               type="email"
               required
               autoComplete="email"
-              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-sandy-500 focus:ring-1 focus:ring-sandy-500/50 transition-colors"
               placeholder="you@example.com"
             />
           </div>
@@ -102,14 +102,14 @@ export default function SignUpPage({ searchParams }: PageProps) {
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="w-full px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-sandy-500 focus:ring-1 focus:ring-sandy-500/50 transition-colors"
               placeholder="At least 8 characters"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full px-4 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors"
+            className="w-full px-4 py-2.5 rounded-lg bg-sandy-500 hover:bg-sandy-600 text-zinc-950 text-sm font-semibold transition-colors shadow-md shadow-sandy-700/20"
           >
             Create account
           </button>
@@ -119,7 +119,7 @@ export default function SignUpPage({ searchParams }: PageProps) {
           Already have an account?{' '}
           <Link
             href={`/auth/sign-in?next=${encodeURIComponent(next)}`}
-            className="text-zinc-300 hover:text-zinc-100 transition-colors"
+            className="text-sandy-400 hover:text-sandy-300 transition-colors"
           >
             Sign in
           </Link>
