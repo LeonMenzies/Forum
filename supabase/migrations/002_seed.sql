@@ -1,0 +1,25 @@
+-- ============================================================
+-- Seed data
+-- The 'bikes' demo tenant must be created AFTER the first real
+-- user signs up (because owner_user_id → auth.users is a FK).
+--
+-- Run this snippet in the Supabase SQL editor once you have a
+-- real user UUID (replace <YOUR_USER_UUID>):
+--
+-- insert into tenants (
+--   slug, name, description, primary_color, secondary_color,
+--   owner_user_id, billing_model, visibility,
+--   enabled_sso, enabled_categories
+-- ) values (
+--   'bikes', 'Bikelog',
+--   'A community for documenting your bike builds — road, gravel, MTB, fixie.',
+--   '#16a34a', '#15803d',
+--   '<YOUR_USER_UUID>',
+--   'paid', 'public',
+--   '{"google","discord"}',
+--   '{"bike","other"}'
+-- );
+-- ============================================================
+
+-- No-op — see comment above.
+select 1;
