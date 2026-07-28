@@ -9,8 +9,8 @@ export const SEED_TENANT: Tenant = {
   description: 'A community for documenting your bike builds — road, gravel, MTB, fixie.',
   logo_url: null,
   cover_image_url: null,
-  primary_color: '#16a34a',   // green-600
-  secondary_color: '#15803d', // green-700
+  primary_color: '#c8a46e',   // sandy-500
+  secondary_color: '#b8904f', // sandy-600
   font_family: 'system',
   border_radius: 'md',
   custom_domain: null,

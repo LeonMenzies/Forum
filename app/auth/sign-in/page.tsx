@@ -6,7 +6,7 @@ interface PageProps {
 }
 
 export default function SignInPage({ searchParams }: PageProps) {
-  const next = searchParams.next ?? '/dashboard'
+  const next = searchParams.next ?? '/c/bikes'
 
   return (
     <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">

@@ -1,0 +1,10 @@
+app: Forum
+stack: "Next.js 14, TypeScript, Supabase (Postgres + Auth), Tailwind CSS"
+test_cmd: "npm run lint"
+max_test_retries: 1
+deploy_mode: compose
+deploy_file: docker-compose.yml
+require_plan_approval: false
+review_block_on: high
+auto_merge: true
+notify_url: ""

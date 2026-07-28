@@ -27,7 +27,7 @@ export function BuildCard({ build, tenantSlug }: BuildCardProps) {
   return (
     <Link
       href={href}
-      className="group block rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all hover:shadow-lg hover:shadow-black/30"
+      className="group block rounded-2xl overflow-hidden bg-zinc-900/60 border border-zinc-800 hover:border-zinc-600 transition-all duration-300 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-1"
     >
       {/* Cover photo */}
       <div className="relative aspect-[4/3] bg-zinc-800 overflow-hidden">
@@ -37,7 +37,7 @@ export function BuildCard({ build, tenantSlug }: BuildCardProps) {
             alt={build.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-zinc-700">
@@ -46,9 +46,11 @@ export function BuildCard({ build, tenantSlug }: BuildCardProps) {
             </svg>
           </div>
         )}
+        {/* Bottom fade for legibility */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-zinc-950/60 to-transparent" />
         {/* Status badge */}
-        <div className="absolute top-2 right-2">
-          <Badge variant={statusVariant[build.status]}>{statusLabel[build.status]}</Badge>
+        <div className="absolute top-2.5 right-2.5">
+          <Badge variant={statusVariant[build.status]} className="backdrop-blur-sm">{statusLabel[build.status]}</Badge>
         </div>
       </div>
 

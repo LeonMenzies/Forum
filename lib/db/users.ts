@@ -4,6 +4,18 @@ import { createClient } from '@/lib/supabase/server'
 // Seed data — mirrors authors embedded in SEED_BUILDS
 export const SEED_USERS: UserProfile[] = [
   {
+    id: 'seed-user-lenny',
+    email: 'lenny@example.com',
+    display_name: 'Lenny',
+    avatar_url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=lenny',
+    bio: 'Grew up racing BMX and MTB in the South Island of NZ, now exploring Vancouver in lycra. Tinkerer first — if a part can be 3D printed, it will be.',
+    strava_connected: false,
+    strava_athlete_id: null,
+    account_type: 'owner',
+    parent_tenant_id: null,
+    created_at: '2024-08-01T00:00:00Z',
+  },
+  {
     id: 'seed-user-001',
     email: 'alex@example.com',
     display_name: 'Alex Vance',

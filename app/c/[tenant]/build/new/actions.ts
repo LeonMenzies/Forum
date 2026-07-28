@@ -1,16 +1,13 @@
 'use server'
 
-import { createClient } from '@/lib/supabase/server'
+import { getSessionUser } from '@/lib/auth/session'
 import { createBuild } from '@/lib/db/builds'
 import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
 import { BuildCategory, BuildVisibility } from '@/types'
 
 export async function createBuildAction(formData: FormData) {
-  const supabase = createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
+  const user = await getSessionUser()
   if (!user) {
     redirect('/auth/sign-in')
   }
@@ -31,5 +28,6 @@ export async function createBuildAction(formData: FormData) {
     visibility,
   })
 
+  revalidatePath(`/c/${tenantSlug}`)
   redirect(`/c/${tenantSlug}/build/${build.id}`)
 }

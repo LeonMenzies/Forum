@@ -12,7 +12,7 @@ export function EntryCard({ entry }: EntryCardProps) {
     <div className="relative pl-8">
       {/* Timeline line + dot */}
       <div className="absolute left-0 top-1.5 flex flex-col items-center">
-        <div className="w-3 h-3 rounded-full bg-[--color-primary] ring-2 ring-zinc-900 ring-offset-1 ring-offset-zinc-900" />
+        <div className="w-3 h-3 rounded-full bg-[--color-primary] shadow-[0_0_12px_var(--color-primary)] ring-2 ring-zinc-900 ring-offset-1 ring-offset-zinc-900" />
         <div className="w-px flex-1 bg-zinc-800 mt-2 min-h-full absolute top-4 bottom-0 left-1/2 -translate-x-1/2" />
       </div>
 

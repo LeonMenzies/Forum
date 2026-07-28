@@ -49,8 +49,8 @@ export function BuildsBrowse({ builds, tenantSlug, enabledCategories }: BuildsBr
             onClick={() => setActiveCategory(c.value)}
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
               activeCategory === c.value
-                ? 'bg-[--color-primary] text-white'
-                : 'bg-zinc-800 text-zinc-400 hover:text-zinc-100'
+                ? 'bg-[--color-primary] text-zinc-950 font-semibold shadow-sm'
+                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600'
             }`}
           >
             {c.label}
@@ -84,7 +84,7 @@ export function BuildsBrowse({ builds, tenantSlug, enabledCategories }: BuildsBr
           <p>No builds found for this filter.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((build) => (
             <BuildCard key={build.id} build={build} tenantSlug={tenantSlug} />
           ))}

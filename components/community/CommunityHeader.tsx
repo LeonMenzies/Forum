@@ -1,18 +1,26 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { User } from '@supabase/supabase-js'
 import { Tenant } from '@/types'
 import { signOut } from '@/app/auth/actions'
 
+interface HeaderUser {
+  id: string
+  email?: string | null
+  user_metadata?: {
+    display_name?: string
+    avatar_url?: string
+  }
+}
+
 interface CommunityHeaderProps {
   tenant: Tenant
-  user: User | null
+  user: HeaderUser | null
   isOwner?: boolean
 }
 
 export function CommunityHeader({ tenant, user, isOwner = false }: CommunityHeaderProps) {
   return (
-    <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-40">
+    <header className="border-b border-zinc-800/60 bg-zinc-950/70 backdrop-blur-md sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
         {/* Logo + name */}
         <Link href={`/c/${tenant.slug}`} className="flex items-center gap-3">
@@ -26,7 +34,7 @@ export function CommunityHeader({ tenant, user, isOwner = false }: CommunityHead
             />
           ) : (
             <div
-              className="w-7 h-7 rounded-theme flex items-center justify-center text-white text-xs font-bold"
+              className="w-7 h-7 rounded-theme flex items-center justify-center text-zinc-950 text-xs font-bold"
               style={{ backgroundColor: tenant.primary_color }}
             >
               {tenant.name[0]}
@@ -59,7 +67,7 @@ export function CommunityHeader({ tenant, user, isOwner = false }: CommunityHead
               )}
               <Link
                 href={`/c/${tenant.slug}/build/new`}
-                className="px-3 py-1.5 text-sm text-white rounded-theme transition-colors hover:opacity-90"
+                className="px-3 py-1.5 text-sm font-semibold text-zinc-950 rounded-theme transition-all hover:opacity-90 hover:shadow-md"
                 style={{ backgroundColor: tenant.primary_color }}
               >
                 + New Build

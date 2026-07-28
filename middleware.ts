@@ -2,8 +2,15 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+const SESSION_COOKIE = 'bl_session'
+
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request })
+
+  // Dev/demo session (seed users) — see lib/auth/session.ts
+  if (request.cookies.get(SESSION_COOKIE)?.value) {
+    return response
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -24,9 +31,13 @@ export async function middleware(request: NextRequest) {
     }
   )
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  let user = null
+  try {
+    const { data } = await supabase.auth.getUser()
+    user = data.user
+  } catch {
+    // Supabase unreachable — treat as signed out
+  }
 
   if (!user) {
     const url = request.nextUrl.clone()
@@ -39,5 +50,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/c/:tenant/build/new', '/c/:tenant/settings/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/c/:tenant/build/new',
+    '/c/:tenant/build/:buildId/edit',
+    '/c/:tenant/settings/:path*',
+  ],
 }

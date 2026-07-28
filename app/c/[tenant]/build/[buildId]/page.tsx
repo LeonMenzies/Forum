@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getBuild, getEntriesForBuild } from '@/lib/db/builds'
+import { getSessionUser } from '@/lib/auth/session'
 import { BuildTimeline } from '@/components/build/BuildTimeline'
 import { Badge } from '@/components/ui/Badge'
 import { formatDate } from '@/lib/utils'
@@ -39,12 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BuildDetailPage({ params }: PageProps) {
-  const [build, entries] = await Promise.all([
+  const [build, entries, user] = await Promise.all([
     getBuild(params.buildId),
     getEntriesForBuild(params.buildId),
+    getSessionUser(),
   ])
 
   if (!build) notFound()
+  const canEdit = user?.id === build.user_id
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -61,7 +64,7 @@ export default async function BuildDetailPage({ params }: PageProps) {
 
       {/* Cover hero */}
       {build.cover_image_url && (
-        <div className="relative aspect-[21/9] rounded-xl overflow-hidden bg-zinc-800 mb-8">
+        <div className="relative aspect-[21/9] rounded-2xl overflow-hidden bg-zinc-800 mb-8 border border-zinc-800/80 shadow-xl shadow-black/30">
           <Image
             src={build.cover_image_url}
             alt={build.title}
@@ -77,9 +80,22 @@ export default async function BuildDetailPage({ params }: PageProps) {
       <div className="mb-8">
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-3xl font-bold text-zinc-100 leading-tight">{build.title}</h1>
-          <Badge variant={statusVariant[build.status]} className="mt-1 shrink-0">
-            {statusLabel[build.status]}
-          </Badge>
+          <div className="flex items-center gap-2 mt-1 shrink-0">
+            {canEdit && (
+              <Link
+                href={`/c/${params.tenant}/build/${build.id}/edit`}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-700 text-xs font-medium text-zinc-300 hover:border-[--color-primary] hover:text-[--color-primary] transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                Edit
+              </Link>
+            )}
+            <Badge variant={statusVariant[build.status]}>
+              {statusLabel[build.status]}
+            </Badge>
+          </div>
         </div>
 
         {build.description && (

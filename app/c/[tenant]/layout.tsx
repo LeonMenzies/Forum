@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation'
 import { getTenant, getTenantById } from '@/lib/db/tenants'
-import { createClient } from '@/lib/supabase/server'
+import { getSessionUser } from '@/lib/auth/session'
 import { CommunityHeader } from '@/components/community/CommunityHeader'
 import type { FontFamily, BorderRadius } from '@/types'
 
@@ -10,7 +10,7 @@ interface TenantLayoutProps {
 }
 
 const FONT_MAP: Record<FontFamily, string> = {
-  system:    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  system:    'var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   humanist:  '"Trebuchet MS", "Gill Sans", Calibri, sans-serif',
   geometric: 'Futura, "Century Gothic", Avenir, sans-serif',
   serif:     'Georgia, "Times New Roman", Times, serif',
@@ -30,37 +30,27 @@ export default async function TenantLayout({ children, params }: TenantLayoutPro
   const tenant = await getTenant(params.tenant)
   if (!tenant) notFound()
 
-  let user = null
-  let isOwner = false
+  const sessionUser = await getSessionUser()
+  const isOwner = sessionUser?.id === tenant.owner_user_id
 
-  try {
-    const supabase = createClient()
-    const { data: authData } = await supabase.auth.getUser()
-    user = authData.user
-
-    if (user) {
-      isOwner = user.id === tenant.owner_user_id
-
-      // Viewer scoping: if this user is a viewer, ensure they only access their parent tenant
-      if (!isOwner) {
-        const { data: profile } = await supabase
-          .from('user_profiles')
-          .select('account_type, parent_tenant_id')
-          .eq('id', user.id)
-          .single()
-
-        if (profile?.account_type === 'viewer' && profile.parent_tenant_id) {
-          if (profile.parent_tenant_id !== tenant.id) {
-            // Redirect viewer to their assigned tenant
-            const parentTenant = await getTenantById(profile.parent_tenant_id)
-            redirect(parentTenant ? `/c/${parentTenant.slug}` : '/')
-          }
-        }
-      }
+  // Viewer scoping: viewers only access their parent tenant
+  if (sessionUser?.account_type === 'viewer' && sessionUser.parent_tenant_id) {
+    if (sessionUser.parent_tenant_id !== tenant.id) {
+      const parentTenant = await getTenantById(sessionUser.parent_tenant_id)
+      redirect(parentTenant ? `/c/${parentTenant.slug}` : '/')
     }
-  } catch {
-    // Supabase not configured — user stays null
   }
+
+  const user = sessionUser
+    ? {
+        id: sessionUser.id,
+        email: sessionUser.email,
+        user_metadata: {
+          display_name: sessionUser.display_name ?? undefined,
+          avatar_url: sessionUser.avatar_url ?? undefined,
+        },
+      }
+    : null
 
   return (
     <div
